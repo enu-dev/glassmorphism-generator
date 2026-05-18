@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glassmorphism Generator | すりガラスCSSを即コピペ</title>
+  <meta name="description" content="背景画像とスライダーで Glassmorphism のCSSを生成、ワンクリックでコピペできるツール。依存ライブラリゼロ。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>Glassmorphism Generator</h1>
+      <p class="tagline">背景とスライダーで、CSSを即コピペ</p>
+      <button id="themeToggle" class="theme-toggle" aria-label="テーマ切替">🌙</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="preview-section" aria-label="プレビュー">
+      <div class="preview-bg" id="previewBg">
+        <div class="glass-card" id="glassCard">
+          <h2 class="glass-title" contenteditable="true" spellcheck="false">Glassmorphism</h2>
+          <p class="glass-text" contenteditable="true" spellcheck="false">Make beautiful glass UI in seconds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-section" aria-label="コントロール">
+      <div class="ctrl-group">
+        <h3>背景</h3>
+        <div class="btn-row" id="bgPresetRow">
+          <button class="chip active" data-bg="purple">Purple</button>
+          <button class="chip" data-bg="sunset">Sunset</button>
+          <button class="chip" data-bg="ocean">Ocean</button>
+          <button class="chip" data-bg="forest">Forest</button>
+          <button class="chip" data-bg="abstract">Abstract</button>
+        </div>
+        <label class="upload-label">
+          <span>画像をアップロード</span>
+          <input type="file" id="bgUpload" accept="image/*" hidden>
+        </label>
+      </div>
+
+      <div class="ctrl-group">
+        <h3>ガラス効果</h3>
+        <div class="slider-row">
+          <div class="slider-head"><label for="blurInput">Blur</label><span class="value"><span id="blurValue">12</span>px</span></div>
+          <input type="range" id="blurInput" min="0" max="40" value="12">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="satInput">Saturation</label><span class="value"><span id="satValue">180</span>%</span></div>
+          <input type="range" id="satInput" min="100" max="200" value="180">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="alphaInput">Transparency</label><span class="value"><span id="alphaValue">25</span>%</span></div>
+          <input type="range" id="alphaInput" min="0" max="100" value="25">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="radiusInput">Border Radius</label><span class="value"><span id="radiusValue">16</span>px</span></div>
+          <input type="range" id="radiusInput" min="0" max="32" value="16">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="borderInput">Border Opacity</label><span class="value"><span id="borderValue">30</span>%</span></div>
+          <input type="range" id="borderInput" min="0" max="100" value="30">
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <h3>スタイルプリセット</h3>
+        <div class="btn-row" id="stylePresetRow">
+          <button class="chip" data-style="ios">iOS</button>
+          <button class="chip" data-style="win11">Win11</button>
+          <button class="chip" data-style="music">Music</button>
+          <button class="chip" data-style="soft">Soft</button>
+          <button class="chip" data-style="frosted">Frosted</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <h3>CSS</h3>
+        <pre class="css-output" id="cssOutput"></pre>
+        <div class="action-row">
+          <button class="primary-btn" id="copyBtn">CSSをコピー</button>
+          <button class="secondary-btn" id="downloadBtn">プレビューをPNGダウンロード</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>HTML / CSS / JavaScript only · No dependencies</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
